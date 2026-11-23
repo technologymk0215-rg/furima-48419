@@ -21,4 +21,5 @@ class User < ApplicationRecord
   validates :first_name_kana, presence: true, format: { with: VALID_NAME_KANA_REGEX, message: 'は全角（カタカナ）で入力してください' }
 
   validates :birth_date, presence: true
+  has_many :orders
 end
