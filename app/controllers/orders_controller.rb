@@ -25,4 +25,12 @@ class OrdersController < ApplicationController
   def order_params
     params.require(:order_address).permit(:postal_code, :prefecture_id, :city, :addresses, :building, :phone_number).merge(user_id: current_user.id, item_id: params[:item_id], token: params[:token])
   end
+   def pay_item
+    Payjp.api_key = pk_test_7f2718a4d0d19c83b90c383f
+    Payjp::Charge.create(
+      amount: @item.price,          
+      card: order_params[:token],   
+      currency: 'jpy'              
+    )
+  end
 end
