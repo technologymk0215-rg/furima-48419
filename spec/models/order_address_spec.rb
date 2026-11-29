@@ -8,8 +8,8 @@ RSpec.describe OrderAddress, type: :model do
     sleep 0.1
   end
 
-  describe '商品購入情報の保存' do
-    context '内容に問題ない場合' do
+  describe '配送先情報の保存' do
+    context '配送先情報の保存ができるとき' do
       it 'すべての値が正しく入力されていれば保存できること' do
         expect(@order_address).to be_valid
       end
@@ -20,7 +20,13 @@ RSpec.describe OrderAddress, type: :model do
       end
     end
 
-    context '内容に問題がある場合' do
+    context '配送先情報の保存ができないとき' do
+      it 'tokenが空では登録できないこと' do
+        @order_address.token = nil
+        @order_address.valid?
+        expect(@order_address.errors.full_messages).to include("Token can't be blank")
+      end
+
       it 'postal_codeが空だと保存できないこと' do
         @order_address.postal_code = ''
         @order_address.valid?
