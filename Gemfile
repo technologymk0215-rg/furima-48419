@@ -49,6 +49,7 @@ group :development, :test do
   gem "debug", platforms: %i[ mri windows ]
     gem 'rspec-rails', '~> 4.0.0'
     gem 'factory_bot_rails'
+     gem 'pry-rails'
 end
 
 group :development do
@@ -82,3 +83,5 @@ gem 'faker'
 gem 'active_hash'
 gem 'mini_magick'
 gem 'image_processing', '~> 1.2'
+gem 'payjp'
+gem 'gon'
